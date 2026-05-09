@@ -1,4 +1,4 @@
-# openai-agents-providers
+# openai-agents-python-providers
 
 Community model providers for the [OpenAI Agents SDK](https://github.com/openai/openai-agents-python).
 
@@ -12,25 +12,26 @@ Because OpenAI's SDK is intentionally focused on first-party integrations, this 
 ## Installation
 
 ```bash
-pip install openai-agents-providers
+pip install openai-agents-python-providers
 ```
 
 ## Quickstart
 
 ### Ollama
 
-Make sure Ollama is running locally and you have a model pulled:
-
-```bash
-ollama pull llama3.2
-```
+Make sure Ollama is running and you have a model pulled:
 
 ```python
 import asyncio
+import os
 from agents import Agent, Runner, RunConfig
 from openai_agents_providers import OllamaProvider
 
-provider = OllamaProvider(model="llama3.2")
+# Configure via environment or parameters
+provider = OllamaProvider(
+    model=os.getenv("MODEL_NAME", "llama3.2"),
+    base_url=os.getenv("PROVIDER_URL", "http://localhost:11434/v1")
+)
 
 agent = Agent(
     name="Assistant",
@@ -58,13 +59,14 @@ llama-server --model my-model.gguf --port 8080
 
 ```python
 import asyncio
+import os
 from agents import Agent, Runner, RunConfig
 from openai_agents_providers import LlamaCppProvider
 
 provider = LlamaCppProvider(
-    base_url="http://localhost:8080/v1",
-    model="my-model",       # or None to use the server's loaded model
-    api_key="sk-anything",  # required by the OpenAI SDK; llama.cpp ignores it
+    base_url=os.getenv("PROVIDER_URL", "http://localhost:8080/v1"),
+    model=os.getenv("MODEL_NAME"),  # optional
+    api_key="sk-anything",
 )
 
 agent = Agent(
@@ -83,7 +85,26 @@ async def main():
 asyncio.run(main())
 ```
 
-`LlamaCppProvider` works with any OpenAI-compatible endpoint — including vLLM, LM Studio, Jan, Koboldcpp, and others — just point `base_url` at the server's `/v1` endpoint.
+### Temporal Integration
+
+This package works seamlessly with the [Temporal OpenAI Agents Plugin](https://github.com/temporalio/sdk-python/tree/main/temporalio/contrib/openai_agents). You can use local providers like `OllamaProvider` or `LlamaCppProvider` while running agents durably in Temporal workflows.
+
+See [examples/temporal/](examples/temporal/) for a complete "tool-as-activity" demonstration.
+
+```bash
+# Install temporal dependencies
+uv sync --group temporal
+
+# Start the worker (pointing to your infrastructure)
+TEMPORAL_ADDRESS="temporal.example.com:7233" \
+PROVIDER_TYPE="ollama" \
+MODEL_NAME="llama3.2" \
+uv run examples/temporal/worker.py
+
+# Start the workflow
+TEMPORAL_ADDRESS="temporal.example.com:7233" \
+uv run examples/temporal/starter.py "What's the weather in Tokyo?"
+```
 
 ## API Reference
 
