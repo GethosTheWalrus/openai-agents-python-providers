@@ -1036,7 +1036,14 @@ dev = [
     { name = "ruff" },
 ]
 temporal = [
+    { name = "httpx" },
+    { name = "mypy" },
     { name = "openai-agents-python-providers", extra = ["temporal"] },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "pytest-mock" },
+    { name = "python-semantic-release" },
+    { name = "ruff" },
 ]
 
 [package.metadata]
@@ -1058,7 +1065,16 @@ dev = [
     { name = "python-semantic-release" },
     { name = "ruff", specifier = ">=0.9.2" },
 ]
-temporal = [{ name = "openai-agents-python-providers", extras = ["temporal"] }]
+temporal = [
+    { name = "httpx" },
+    { name = "mypy" },
+    { name = "openai-agents-python-providers", extras = ["temporal"] },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "pytest-mock", specifier = ">=3.14.0" },
+    { name = "python-semantic-release" },
+    { name = "ruff", specifier = ">=0.9.2" },
+]
 
 [[package]]
 name = "opentelemetry-api"
