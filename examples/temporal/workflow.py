@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import os
 from datetime import timedelta
 
 from temporalio import workflow
@@ -25,11 +24,7 @@ When you have enough information to fully answer, provide your final response as
 @workflow.defn
 class AgentWorkflow:
     @workflow.run
-    async def run(self, question: str) -> str:
-        # Note: model name is usually managed by the OpenAIAgentsPlugin
-        # but can be overridden here if needed.
-        model_name = os.getenv("MODEL_NAME", "llama3.2")
-
+    async def run(self, question: str, model_name: str = "llama3.2") -> str:
         agent = Agent(
             name="Assistant",
             instructions=SYSTEM_PROMPT,
