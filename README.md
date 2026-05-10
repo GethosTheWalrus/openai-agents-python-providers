@@ -13,6 +13,9 @@ Because OpenAI's SDK is intentionally focused on first-party integrations, this 
 
 ```bash
 pip install openai-agents-python-providers
+
+# or with temporal support
+pip install "openai-agents-python-providers[temporal]"
 ```
 
 ## Quickstart

@@ -46,7 +46,10 @@ This is a comprehensive "tool-as-activity" demonstration showing how to run dura
 ### Quick Start (Local)
 
 ```bash
-# Install temporal dependencies
+# Install temporal dependencies via extra
+pip install "openai-agents-python-providers[temporal]"
+
+# Or if using uv locally
 uv sync --group temporal
 
 # Start the worker (configure as needed)

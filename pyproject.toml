@@ -25,6 +25,12 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
 ]
 
+[project.optional-dependencies]
+temporal = [
+    "temporalio[openai-agents,opentelemetry]>=1.7.0",
+    "httpx>=0.27.0",
+]
+
 [project.urls]
 Homepage = "https://github.com/GethosTheWalrus/openai-agents-python-providers"
 Repository = "https://github.com/GethosTheWalrus/openai-agents-python-providers"
@@ -96,6 +102,5 @@ dev = [
     "python-semantic-release",
 ]
 temporal = [
-    "temporalio[openai-agents,opentelemetry]>=1.7.0",
-    "httpx>=0.27.0",
+    "openai-agents-python-providers[temporal]",
 ]
