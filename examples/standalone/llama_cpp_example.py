@@ -9,9 +9,9 @@ Prerequisites:
 
 import asyncio
 import os
-from dotenv import load_dotenv
 
 from agents import Agent, RunConfig, Runner
+from dotenv import load_dotenv
 
 from openai_agents_providers import LlamaCppProvider
 

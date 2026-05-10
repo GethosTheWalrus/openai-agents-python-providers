@@ -1,6 +1,8 @@
 from urllib.parse import quote
+
 import httpx
 from temporalio import activity
+
 
 @activity.defn
 async def get_ip_address() -> str:
@@ -10,40 +12,38 @@ async def get_ip_address() -> str:
         response.raise_for_status()
         return response.text.strip()
 
+
 @activity.defn
 async def get_location_info(ipaddress: str) -> str:
     """Get location info (city, country, lat/lon) for an IP address.
-    
+
     Args:
         ipaddress: The IP address to look up.
     """
     async with httpx.AsyncClient() as client:
-        response = await client.get(
-            f"http://ip-api.com/json/{ipaddress}", timeout=5.0
-        )
+        response = await client.get(f"http://ip-api.com/json/{ipaddress}", timeout=5.0)
         response.raise_for_status()
         return response.text
+
 
 @activity.defn
 async def get_coordinates(city: str) -> str:
     """Get the latitude and longitude for a city name.
-    
+
     Args:
         city: The city name to look up.
     """
-    url = (
-        "https://geocoding-api.open-meteo.com/v1/search"
-        f"?name={quote(city)}&count=1"
-    )
+    url = f"https://geocoding-api.open-meteo.com/v1/search?name={quote(city)}&count=1"
     async with httpx.AsyncClient() as client:
         response = await client.get(url, timeout=5.0)
         response.raise_for_status()
         return response.text
 
+
 @activity.defn
 async def get_weather(latitude: float, longitude: float) -> str:
     """Get current weather (temp, wind speed) for a location using lat/lon.
-    
+
     Args:
         latitude: Latitude of the location.
         longitude: Longitude of the location.

@@ -16,6 +16,6 @@ services:
       - ../../.env
     extra_hosts:
       - "host.docker.internal:host-gateway"
-    command: ["python", "examples/temporal/starter.py", "What's the weather in Tokyo?"]
+    command: ["python", "examples/temporal/starter.py", "What is the weather where I am?"]
     profiles:
       - starter

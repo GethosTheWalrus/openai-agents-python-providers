@@ -39,7 +39,7 @@ The worker and starter scripts can be configured using environment variables:
     Ensure the starter uses the same Temporal address:
     ```bash
     TEMPORAL_ADDRESS="temporal.example.com:7233" \
-    uv run examples/temporal/starter.py "What's the weather and timezone in Tokyo?"
+    uv run examples/temporal/starter.py "What is the weather where I am?"
     ```
 
 ## Running with Docker
@@ -54,7 +54,7 @@ This is useful if your Temporal or model provider services are running elsewhere
 
 2.  **Run the Starter**:
     ```bash
-    docker-compose run --rm starter "Tell me a joke about weather."
+    docker-compose run --rm starter "What is the weather where I am?"
     ```
 
 ## How it works

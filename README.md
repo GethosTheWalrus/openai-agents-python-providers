@@ -103,7 +103,7 @@ uv run examples/temporal/worker.py
 
 # Start the workflow
 TEMPORAL_ADDRESS="temporal.example.com:7233" \
-uv run examples/temporal/starter.py "What's the weather in Tokyo?"
+uv run examples/temporal/starter.py "What is the weather where I am?"
 ```
 
 ## API Reference

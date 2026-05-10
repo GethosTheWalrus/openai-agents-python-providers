@@ -1,25 +1,26 @@
 import asyncio
 import os
 from datetime import timedelta
-from dotenv import load_dotenv
 
+from activities import (
+    get_coordinates,
+    get_ip_address,
+    get_location_info,
+    get_weather,
+)
+from dotenv import load_dotenv
 from temporalio.client import Client
 from temporalio.contrib.openai_agents import (
     ModelActivityParameters,
     OpenAIAgentsPlugin,
 )
 from temporalio.worker import Worker
-
-from openai_agents_providers import OllamaProvider, LlamaCppProvider
-from activities import (
-    get_ip_address,
-    get_location_info,
-    get_coordinates,
-    get_weather,
-)
 from workflow import AgentWorkflow
 
+from openai_agents_providers import LlamaCppProvider, OllamaProvider
+
 TASK_QUEUE = os.getenv("TASK_QUEUE", "temporal-openai-agents-demo")
+
 
 async def main() -> None:
     load_dotenv()
@@ -29,7 +30,7 @@ async def main() -> None:
     provider_url = os.getenv("PROVIDER_URL")
     model_name = os.getenv("MODEL_NAME", "llama3.2")
 
-    print(f"Configuring worker:")
+    print("Configuring worker:")
     print(f"  Temporal Address: {temporal_address}")
     print(f"  Provider Type:    {provider_type}")
     print(f"  Provider URL:     {provider_url or 'default'}")
@@ -71,9 +72,10 @@ async def main() -> None:
             get_weather,
         ],
     )
-    
+
     print(f"Worker started on task queue: {TASK_QUEUE}")
     await worker.run()
+
 
 if __name__ == "__main__":
     asyncio.run(main())
