@@ -9,10 +9,14 @@ locally-hosted and OpenAI-compatible backends:
 
 Usage example::
 
+    import os
     from agents import Agent, Runner, RunConfig
     from openai_agents_providers import OllamaProvider
 
-    provider = OllamaProvider(model="llama3.2")
+    provider = OllamaProvider(
+        model=os.getenv("MODEL_NAME", "llama3.2"),
+        base_url=os.getenv("PROVIDER_URL", "http://localhost:11434/v1")
+    )
     agent = Agent(name="Assistant", instructions="You are a helpful assistant.")
     result = await Runner.run(
         agent,
